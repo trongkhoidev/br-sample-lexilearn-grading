@@ -140,3 +140,7 @@ export const gradingEngine = {
     { min: 4,  band: 3.0 }, { min: 0,  band: 0 }
   ]
 };
+
+export function calculateBand(scoreRaw, totalQuestions, module) {
+  return gradingEngine.calculateBand(scoreRaw, totalQuestions, module);
+}
