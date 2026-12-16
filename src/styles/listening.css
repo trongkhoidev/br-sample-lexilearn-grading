@@ -1,0 +1,775 @@
+/* UX Audit Fix: <label placeholder aria-label */
+/* ============================================
+   LexiLearn — Listening Practice Styles
+   UX Audit Fix: label placeholder aria-label
+   ============================================ */
+
+.listening-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 24px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.listening-card:hover {
+  border-color: #2563eb;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px);
+}
+
+.band-badge {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.band-3-4 { background: #fef2f2; color: #991b1b; }
+.band-4-5 { background: #fff7ed; color: #9a3412; }
+.band-5-6 { background: #fefce8; color: #854d0e; }
+.band-6-7 { background: #f0fdf4; color: #166534; }
+.band-7-8 { background: #eff6ff; color: #1e40af; }
+
+/* ─── TTS Audio Zone (Shadowing) ──────────────────────────── */
+.tts-audio-zone {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border-radius: 24px;
+  padding: 40px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.tts-visual {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tts-icon {
+  font-size: 2rem;
+  z-index: 2;
+  position: relative;
+}
+
+.tts-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(59, 130, 246, 0.15);
+  transition: all 0.3s;
+}
+
+.tts-ring.delay-1 {
+  inset: -12px;
+  border-color: rgba(59, 130, 246, 0.1);
+}
+
+.tts-ring.delay-2 {
+  inset: -24px;
+  border-color: rgba(59, 130, 246, 0.05);
+}
+
+.tts-audio-zone.speaking .tts-ring {
+  animation: tts-pulse 1.5s ease-in-out infinite;
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+.tts-audio-zone.speaking .tts-ring.delay-1 {
+  animation-delay: 0.3s;
+}
+
+.tts-audio-zone.speaking .tts-ring.delay-2 {
+  animation-delay: 0.6s;
+}
+
+@keyframes tts-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.15); opacity: 0.6; }
+}
+
+.tts-control-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tts-control-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.tts-control-btn.small {
+  width: 36px;
+  height: 36px;
+  font-size: 0.9rem;
+}
+
+.tts-control-btn.active {
+  background: rgba(59, 130, 246, 0.3);
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+/* ─── Dictation Play Button ───────────────────────────────── */
+.dictation-play-btn {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  border-radius: 50%;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(37, 99, 235, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dictation-play-btn:hover:not(.disabled) {
+  transform: scale(1.05);
+  box-shadow: 0 12px 40px rgba(37, 99, 235, 0.4);
+}
+
+.dictation-play-btn:active:not(.disabled) {
+  transform: scale(0.95);
+}
+
+.dictation-play-btn.speaking {
+  animation: dictation-pulse 1s ease-in-out infinite;
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+}
+
+.dictation-play-btn.disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+@keyframes dictation-pulse {
+  0%, 100% { box-shadow: 0 8px 30px rgba(37, 99, 235, 0.3); }
+  50% { box-shadow: 0 8px 50px rgba(37, 99, 235, 0.5); }
+}
+
+/* ─── Shadowing Karaoke Transcript ────────────────────────── */
+.transcript-sentence {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: all 0.3s;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.transcript-sentence:hover {
+  background: #f1f5f9;
+}
+
+.transcript-sentence.active {
+  background: #eff6ff;
+  border-color: #3b82f6;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  position: relative;
+}
+
+.transcript-sentence.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, #3b82f6, #2563eb);
+  border-radius: 4px 0 0 4px;
+}
+
+.transcript-sentence.active .sentence-text {
+  color: #1e40af;
+  font-weight: 600;
+}
+
+.transcript-sentence.completed {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.transcript-sentence.completed .sentence-text {
+  color: #166534;
+}
+
+.sentence-timestamp {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin-bottom: 4px;
+  display: block;
+}
+
+/* ─── Dictation Input ─────────────────────────────────────── */
+.dictation-input {
+  width: 100%;
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  resize: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.dictation-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+/* ─── Word Diff ───────────────────────────────────────────── */
+.word-diff {
+  display: inline;
+  margin: 0 2px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-size: inherit;
+}
+
+.word-correct { 
+  color: #10b981 !important; 
+  background: transparent !important; 
+  text-shadow: 0 0 8px rgba(16, 185, 129, 0.4); 
+}
+.word-wrong { 
+  color: #ef4444 !important; 
+  background: transparent !important; 
+  text-shadow: 0 0 8px rgba(239, 68, 68, 0.4); 
+}
+.word-missing { color: #854d0e; background: #fefce8; border-bottom: 2px dashed #eab308; }
+
+/* ─── Recording State ─────────────────────────────────────── */
+.btn-red {
+  background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+  color: white !important;
+  border: none !important;
+}
+
+.shadow-red-100 {
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3) !important;
+}
+
+.shadow-blue-100 {
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3) !important;
+}
+
+/* ─── Audio Controls (legacy compat) ──────────────────────── */
+.waveform-container {
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 16px 0;
+  min-height: 120px;
+  border: 1px solid #e2e8f0;
+}
+
+.audio-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #1e293b;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 99px;
+  width: fit-content;
+  margin: 0 auto;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.control-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.control-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.control-btn.active {
+  color: #3b82f6;
+}
+
+/* ─── Mobile Responsive ───────────────────────────────────── */
+@media (max-width: 768px) {
+  .tts-audio-zone {
+    padding: 24px 16px 16px;
+    border-radius: 16px;
+  }
+
+  .tts-visual {
+    width: 60px;
+    height: 60px;
+  }
+
+  .tts-icon {
+    font-size: 1.5rem;
+  }
+
+  .dictation-play-btn {
+    width: 64px;
+    height: 64px;
+    font-size: 1.5rem;
+  }
+
+  .dictation-input {
+    font-size: 1rem;
+    padding: 16px;
+    border-radius: 12px;
+  }
+}
+/* ─── Focus Mode V2 (Deep Navy Theme) ───────────────────────── */
+.focus-mode-container {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #F8FAFC; /* Light background */
+}
+
+/* Overrides for Focus Mode when nested in listening-full-content */
+.mode-view-container.shadowing .listening-full-content {
+  background-color: #F8FAFC !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+/* A. Top Information Bar */
+.focus-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 900px;
+  margin-bottom: 24px;
+  padding: 0 10px;
+}
+
+.focus-exit-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #64748B;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.focus-exit-btn:hover {
+  color: #0F172A;
+}
+
+.focus-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sentence-count {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #64748B;
+  letter-spacing: 0.05em;
+}
+
+/* B. The Interactive Card */
+.focus-hero {
+  background-color: #FFFFFF; /* White */
+  border-radius: 40px;
+  padding: 32px 40px; 
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08); /* Soft drop shadow */
+  border: 1px solid #E2E8F0 !important;
+  overflow: hidden;
+  min-height: auto; 
+}
+
+/* Topic Title */
+.focus-topic-title {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #3B82F6; /* Clear Blue */
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  margin-bottom: 16px;
+  opacity: 0.9;
+}
+
+/* Layer 1: Control Bar */
+.focus-layer-1 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px; /* Reduced from 32px */
+}
+
+.control-icon-btn.large {
+  width: 40px;
+  height: 40px;
+  background: #F8FAFC;
+  border-radius: 50%;
+  border: 1px solid #E2E8F0;
+  color: #64748B;
+}
+
+.control-icon-btn.large:hover {
+  background: #F1F5F9;
+  color: #0F172A;
+  transform: scale(1.1);
+}
+
+.playback-select {
+  background: #F8FAFC;
+  color: #64748B;
+  border: 1px solid #E2E8F0;
+  padding: 8px 16px;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  appearance: none;
+  text-align: center;
+}
+
+/* Layer 2: Target Text */
+.focus-target-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 2rem; 
+  font-weight: 800;
+  color: #0F172A; /* Dark Navy / Black */
+  text-align: center;
+  line-height: 2; /* Slightly reduced */
+  letter-spacing: -0.01em;
+  max-width: 800px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .focus-target-text {
+    font-size: 2.1rem;
+  }
+}
+
+.focus-sub-line {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #94a3b8; /* Light Gray secondary */
+  text-align: center;
+  min-height: 2em;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  transition: all 0.3s;
+}
+
+/* Visual Timer */
+.visual-timer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: #3B82F6; /* Royal Blue */
+  transition: width 0.1s linear;
+}
+
+.focus-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+/* C. Bottom Action Bar */
+.focus-action-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.focus-action-btn {
+  height: 64px;
+  padding: 0 48px;
+  border-radius: 99px; /* Pill layout */
+  font-size: 1.1rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+}
+
+.focus-action-btn.record {
+  background: #0F172A; /* Main Dark Color */
+  color: white;
+  border: 1px solid #0F172A;
+}
+
+.focus-action-btn.record:hover {
+  background: #1E293B;
+  transform: translateY(-2px);
+}
+
+.focus-action-btn.recording {
+  background: #ef4444;
+  color: white;
+  border-color: #ef4444;
+}
+
+/* Pulse animation on the box border instead of button */
+.focus-hero.is-recording {
+  animation: box-pulse-light 2s infinite;
+}
+
+@keyframes box-pulse-light {
+  0% { box-shadow: 0 0 0 0 rgba(15, 23, 42, 0.05), 0 0 0 0 rgba(59, 130, 246, 0.2); border-color: #3B82F6 !important; }
+  70% { box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08), 0 0 0 12px rgba(59, 130, 246, 0); border-color: #E2E8F0 !important; }
+  100% { box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08), 0 0 0 0 rgba(59, 130, 246, 0); border-color: #E2E8F0 !important; }
+}
+
+/* IPA Labels */
+.word-w-ipa {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 8px 32px 8px;
+  line-height: 1.2;
+}
+
+.ipa-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #3B82F6;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  background: #EFF6FF;
+  padding: 2px 6px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* Phonetic Feedback Stack */
+.phonetic-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.ipa-user {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  margin-top: 2px;
+}
+
+.ipa-user.correct { color: #10B981; background: #ECFDF5; }
+.ipa-user.close { color: #F59E0B; background: #FFFBEB; }
+.ipa-user.wrong { color: #EF4444; background: #FEF2F2; }
+.ipa-user.omitted { color: #94A3B8; font-style: italic; }
+
+.word-omission .ipa-label { background: #F1F5F9; color: #94A3B8; }
+.word-error .ipa-label { background: #FEF2F2; color: #EF4444; }
+.word-close .ipa-label { background: #FFFBEB; color: #F59E0B; }
+
+.focus-nav-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border: 1.5px solid #e2e8f0;
+  color: #64748b;
+  transition: all 0.2s;
+}
+
+.focus-nav-btn:hover:not(:disabled) {
+  border-color: #3b82f6;
+  color: #3b82f6;
+  background: #eff6ff;
+}
+
+.focus-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.keyboard-hint {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  opacity: 0.8;
+}
+
+.key-badge {
+  padding: 4px 6px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.hint-text {
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.word-pending {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* ─── Circular Progress ─────────────────────────────────────── */
+.circular-score {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.circular-score svg {
+  transform: rotate(-90deg);
+}
+
+.circular-score .bg {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.05); /* Light gray for background circle */
+  stroke-width: 8;
+}
+
+.circular-score .progress {
+  fill: none;
+  stroke: #3b82f6; /* Default Blue */
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s ease;
+}
+
+.circular-score.emerald .progress {
+  stroke: #10b981; /* Emerald-500 */
+}
+
+.circular-score .score-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: #0F172A; /* Dark text for light theme */
+}
+
+/* ─── Control Icons ─────────────────────────────────────────── */
+.control-icon-btn {
+  background: none;
+  border: none;
+  color: #cbd5e1;
+  padding: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.control-icon-btn:hover {
+  color: white;
+  transform: scale(1.1);
+}
+
+.control-icon-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.playback-select {
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 800;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.playback-select:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .focus-target-text { font-size: 1.8rem; }
+  .focus-sub-line { font-size: 1.2rem; }
+  .focus-hero { padding: 40px 20px; gap: 32px; }
+  .focus-action-btn { height: 60px; padding: 0 24px; font-size: 1rem; }
+}
